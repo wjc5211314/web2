@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>世界和平之心</title>
+  <style>
+    :root {
+      --primary: #4a90e2;
+      --secondary: #f5a623;
+      --peace-green: #4caf50;
+      --dark-blue: #1a3a5f;
+      --light-bg: rgba(255, 255, 255, 0.85);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      min-height: 100vh;
+      color: #333;
+      line-height: 1.6;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+    
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0) 70%);
+      z-index: -1;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      padding: 30px 0;
+      position: relative;
+      z-index: 10;
+    }
+    
+    h1 {
+      font-size: 3.8rem;
+      margin-bottom: 15px;
+      color: white;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      background: linear-gradient(to right, #ff8a00, #da1b60);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    
+    .subtitle {
+      font-size: 1.4rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 25px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .peace-dove {
+      font-size: 4rem;
+      margin: 20px auto;
+      display: block;
+      animation: fly 15s infinite linear;
+      position: relative;
+      z-index: 5;
+    }
+    
+    @keyframes fly {
+      0% { transform: translateX(-100px) translateY(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      50% { transform: translateX(calc(100vw - 50px)) translateY(-50px) rotate(15deg); }
+      90% { opacity: 1; }
+      100% { transform: translateX(100vw) translateY(0) rotate(30deg); opacity: 0; }
+    }
+    
+    .main-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin: 30px 0;
+    }
+    
+    @media (max-width: 768px) {
+      .main-content {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .card {
+      background: var(--light-bg);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+    }
+    
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    }
+    
+    .card h2 {
+      color: var(--dark-blue);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--primary);
+      font-size: 1.8rem;
+    }
+    
+    .quote-container {
+      height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .quote {
+      position: absolute;
+      opacity: 0;
+      transition: opacity 1s ease;
+      max-width: 90%;
+    }
+    
+    .quote.active {
+      opacity: 1;
+    }
+    
+    .quote p {
+      font-size: 1.6rem;
+      font-style: italic;
+      color: var(--dark-blue);
+      margin-bottom: 15px;
+      line-height: 1.5;
+    }
+    
+    .quote .author {
+      font-weight: bold;
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+    
+    .peace-countdown {
+      text-align: center;
+      padding: 20px;
+    }
+    
+    .countdown-value {
+      font-size: 4.5rem;
+      font-weight: bold;
+      color: var(--peace-green);
+      margin: 15px 0;
+      text-shadow: 0 2px 5px rgba(76, 175, 80, 0.3);
+    }
+    
+    .countdown-label {
+      font-size: 1.3rem;
+      color: var(--dark-blue);
+    }
+    
+    .declaration-section {
+      grid-column: span 2;
+    }
+    
+    .declaration-input {
+      width: 100%;
+      height: 120px;
+      padding: 15px;
+      border: 2px solid var(--primary);
+      border-radius: 15px;
+      font-size: 1.1rem;
+      margin: 20px 0;
+      resize: vertical;
+      transition: border-color 0.3s;
+    }
+    
+    .declaration-input:focus {
+      outline: none;
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.3);
+    }
+    
+    .btn {
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      color: white;
+      border: none;
+      padding: 14px 35px;
+      font-size: 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: bold;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 15px rgba(74, 144, 226, 0.4);
+    }
+    
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(74, 144, 226, 0.6);
+    }
+    
+    .btn:active {
+      transform: translateY(1px);
+    }
+    
+    .declarations {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+      max-height: 400px;
+      overflow-y: auto;
+      padding: 10px;
+    }
+    
+    .declaration-card {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      border-left: 4px solid var(--peace-green);
+      transition: all 0.3s ease;
+    }
+    
+    .declaration-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+    
+    .declaration-text {
+      font-style: italic;
+      margin-bottom: 10px;
+      min-height: 60px;
+    }
+    
+    .declaration-author {
+      text-align: right;
+      font-weight: bold;
+      color: var(--primary);
+    }
+    
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 1.1rem;
+      margin-top: 20px;
+    }
+    
+    .peace-sign {
+      font-size: 4rem;
+      margin: 20px auto;
+      display: block;
+      animation: spin 8s linear infinite;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* 额外的装饰元素 */
+    .decoration {
+      position: absolute;
+      opacity: 0.1;
+      z-index: 0;
+    }
+    
+    .olive-branch {
+      top: 10%;
+      left: 5%;
+      font-size: 8rem;
+      transform: rotate(-20deg);
+    }
+    
+    .earth {
+      bottom: 10%;
+      right: 5%;
+      font-size: 10rem;
+      transform: rotate(15deg);
+    }
+  </style>
+</head>
+<body>
+  <div class="decoration olive-branch">🌿</div>
+  <div class="decoration earth">🌍</div>
+  
+  <div class="container">
+    <header>
+      <div class="peace-dove">🕊️</div>
+      <h1>世界和平之心</h1>
+      <p class="subtitle">每一个善意的选择，都在为世界增添一份和平的力量。加入我们，共同创造没有战争与恐惧的明天。</p>
+    </header>
+    
+    <div class="main-content">
+      <div class="card">
+        <h2>和平名言</h2>
+        <div class="quote-container">
+          <div class="quote active">
+            <p>"和平不是一种遥不可及的梦想，而是我们每天都可以创造的现实。"</p>
+            <div class="author">— 玛丽安娜·威廉姆森</div>
+          </div>
+          <div class="quote">
+            <p>"在和平的世界里，最强大的军队是教师、医生和建设者。"</p>
+            <div class="author">— 佚名</div>
+          </div>
+          <div class="quote">
+            <p>"和平始于微笑。"</p>
+            <div class="author">— 特蕾莎修女</div>
+          </div>
+          <div class="quote">
+            <p>"我们不需要武器来证明我们的力量，我们的力量在于团结与爱。"</p>
+            <div class="author">— 安吉丽娜·朱莉</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card">
+        <h2>和平倒计时</h2>
+        <div class="peace-countdown">
+          <p>距离全球永久和平还有</p>
+          <div class="countdown-value" id="countdown">00:00:00</div>
+          <p class="countdown-label">我们每天都在为这个目标努力</p>
+        </div>
+      </div>
+      
+      <div class="card declaration-section">
+        <h2>我的和平宣言</h2>
+        <textarea class="declaration-input" id="declarationInput" placeholder="写下你对世界和平的祝愿或承诺..."></textarea>
+        <button class="btn" onclick="addDeclaration()">提交宣言</button>
+        
+        <div class="declarations" id="declarationsContainer">
+          <div class="declaration-card">
+            <div class="declaration-text">愿每个孩子都能在安全的环境中成长，不必知道战争的恐惧。</div>
+            <div class="declaration-author">— 联合国儿童基金会</div>
+          </div>
+          <div class="declaration-card">
+            <div class="declaration-text">真正的和平不是没有冲突，而是拥有解决冲突的智慧与慈悲。</div>
+            <div class="declaration-author">— 一行禅师</div>
+          </div>
+          <div class="declaration-card">
+            <div class="declaration-text">我承诺在日常生活中实践非暴力沟通，用理解代替指责。</div>
+            <div class="declaration-author">— 全球和平倡议</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="peace-sign">☮</div>
+    
+    <footer>
+      <p>世界和平项目 · 由全球公民共同创建 · 每一个行动都在改变世界</p>
+      <p>我们相信：和平不是终点，而是一段持续的旅程</p>
+    </footer>
+  </div>
+
+  <script>
+    // 和平名言轮播
+    let currentQuote = 0;
+    const quotes = document.querySelectorAll('.quote');
+    
+    function rotateQuotes() {
+      quotes[currentQuote].classList.remove('active');
+      currentQuote = (currentQuote + 1) % quotes.length;
+      quotes[currentQuote].classList.add('active');
+    }
+    
+    setInterval(rotateQuotes, 8000);
+    
+    // 和平倒计时
+    function updateCountdown() {
+      // 模拟一个不断减少的时间（实际应用中可连接真实数据源）
+      const now = new Date();
+      const seconds = now.getSeconds();
+      const minutes = now.getMinutes();
+      const hours = now.getHours() % 12;
+      
+      // 创建一个动态变化的倒计时效果
+      const totalSeconds = 54000 - (hours * 3600 + minutes * 60 + seconds) % 54000;
+      
+      const h = Math.floor(totalSeconds / 3600).toString().padStart(2, '0');
+      const m = Math.floor((totalSeconds % 3600) / 60).toString().padStart(2, '0');
+      const s = (totalSeconds % 60).toString().padStart(2, '0');
+      
+      document.getElementById('countdown').textContent = `${h}:${m}:${s}`;
+    }
+    
+    setInterval(updateCountdown, 1000);
+    updateCountdown(); // 初始化
+    
+    // 和平宣言功能
+    function addDeclaration() {
+      const input = document.getElementById('declarationInput');
+      const text = input.value.trim();
+      
+      if (text.length < 10) {
+        alert('请写下至少10个字的和平宣言');
+        return;
+      }
+      
+      const declarationsContainer = document.getElementById('declarationsContainer');
+      
+      const declarationCard = document.createElement('div');
+      declarationCard.className = 'declaration-card';
+      
+      const now = new Date();
+      const authorName = `公民 ${now.getHours()}${now.getMinutes()}${now.getSeconds()}`;
+      
+      declarationCard.innerHTML = `
+        <div class="declaration-text">${escapeHTML(text)}</div>
+        <div class="declaration-author">— ${authorName}</div>
+      `;
+      
+      declarationsContainer.prepend(declarationCard);
+      input.value = '';
+      
+      // 限制宣言数量
+      if (declarationsContainer.children.length > 15) {
+        declarationsContainer.removeChild(declarationsContainer.lastChild);
+      }
+      
+      // 添加动画效果
+      declarationCard.style.opacity = '0';
+      setTimeout(() => {
+        declarationCard.style.transition = 'opacity 0.5s ease';
+        declarationCard.style.opacity = '1';
+      }, 10);
+    }
+    
+    // 简单的XSS防护
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, m => 
+        ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])
+      );
+    }
+    
+    // 和平鸽动画增强
+    document.addEventListener('DOMContentLoaded', () => {
+      // 创建多个和平鸽
+      for (let i = 0; i < 3; i++) {
+        setTimeout(() => {
+          const dove = document.createElement('div');
+          dove.className = 'peace-dove';
+          dove.textContent = '🕊️';
+          dove.style.animationDelay = `${i * 5}s`;
+          dove.style.top = `${20 + Math.random() * 60}%`;
+          document.body.appendChild(dove);
+          
+          // 鸽子动画结束后移除
+          setTimeout(() => {
+            dove.remove();
+          }, 15000);
+        }, i * 3000);
+      }
+    });
+    
+    // 为按钮添加键盘支持
+    document.getElementById('declarationInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+        addDeclaration();
+      }
+    });
+  </script>
+</body>
+</html>
